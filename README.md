@@ -2,6 +2,8 @@
 
 `pmd-gen` is a compilation of password generators for the Pokémon Mystery Dungeon™ series, written in Svelte and Typescript.
 
+The Rescue Team DX rescue generator supports one or more passwords: select a dungeon and reward, enter a team name, and assign a Pokémon to each selected floor. Deluxe is the default reward.
+
 ## Developing
 
 Once you've created a project and installed dependencies with `bun install`, start a development server:

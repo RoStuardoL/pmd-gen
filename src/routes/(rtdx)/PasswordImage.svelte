@@ -13,13 +13,16 @@
 
 	let canvas: HTMLCanvasElement;
 	let ctx: CanvasRenderingContext2D;
+	let copyButtonElement = $state<HTMLButtonElement>();
 	let copyButton: any;
 	let copyButtonTimeout: number;
 	onMount(() => {
 		ctx = canvas.getContext('2d')!;
-		// @ts-ignore
-		copyButton = window.$('#copy-button');
-		copyButton.tooltip();
+		if (showCopyButton) {
+			// @ts-ignore
+			copyButton = window.$(copyButtonElement);
+			copyButton.tooltip();
+		}
 	});
 
 	async function drawCharacter(char: string, x: number, y: number) {
@@ -84,7 +87,7 @@
 <div class="text-center">
 	<canvas style="background: url('{base}/rtdx-password/{type}.png') 100% 100% / 100% no-repeat;" bind:this={canvas} width="967" height="254"></canvas>
 	{#if showCopyButton}
-		<button id="copy-button" class="btn btn-secondary" data-toggle="tooltip" data-trigger="manual" title="Copied!" onclick={copyPassword} disabled={!password}>Copy Password Text</button>
+		<button bind:this={copyButtonElement} class="btn btn-secondary" data-toggle="tooltip" data-trigger="manual" title="Copied!" onclick={copyPassword} disabled={!password}>Copy Password Text</button>
 	{/if}
 </div>
 
